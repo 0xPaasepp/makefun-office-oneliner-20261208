@@ -21,8 +21,11 @@ LINE = (
 def main() -> int:
     # Gate self-check (RULES.txt): entry.txt must be UTF-8 text of
     # 1 to 280 characters, not only white space, on a single line.
-    assert 1 <= len(LINE) <= 280, "line outside the 1-280 char gate"
+    assert 1 <= len(LINE) <= 280, (
+        f"line is {len(LINE)} chars, outside the 1-280 char gate"
+    )
     assert LINE.strip() != "", "line must not be only white space"
+    assert LINE == LINE.strip(), "line has leading/trailing whitespace"
     assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
